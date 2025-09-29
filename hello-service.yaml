@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-service
+  labels:
+    app: hello-k8
+spec:
+  selector:
+    app: hello-k8  # Finds pods with this label
+  ports:   
+    - port: 80 # Exposes port 80 and maps it to targetPort 3000 on the pods
+      targetPort: 3000 # port on the pod to forward to
+  type: LoadBalancer # makes the service accessible from outside the cluster
